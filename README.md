@@ -8,6 +8,8 @@ Users can define structural geometry, material and section properties, loads, an
 
 **No installation, account, or registration required.**
 
+**[Open Structura Solver](https://emhayki.github.io/Structura-Solver/)**
+
 ## Features
 
 ### Structural Analysis
@@ -57,9 +59,3 @@ https://github.com/user-attachments/assets/fee4b88c-c258-492f-b285-90d7bdfeced5
 For complete structural analysis examples with step-by-step explanations, visit the YouTube playlist. The tutorials cover model creation, material and section properties, loading conditions, supports, and interpretation of analysis results.
 
 **[Watch the Full Worked Examples on YouTube](https://youtube.com/playlist?list=PLXYXHhr_TaKU)**
-
-## Get Started
-
-Structura Solver is free to use directly in your browser, with no installation or registration required.
-
-**[Open Structura Solver](https://emhayki.github.io/Structura-Solver/)**
