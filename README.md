@@ -8,7 +8,8 @@ Users can define structural geometry, material and section properties, loads, an
 
 **No installation, account, or registration required.**
 
-[![Open Structura Solver](https://img.shields.io/badge/Open-Structura%20Solver-0969DA?style=for-the-badge)](https://emhayki.github.io/Structura-Solver/)
+
+[![Try Structura Solver](https://img.shields.io/badge/Try%20Structura%20Solver-2563EB?style=for-the-badge)](https://emhayki.github.io/Structura-Solver/)
 
 ## Features
 
