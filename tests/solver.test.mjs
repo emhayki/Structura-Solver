@@ -25,6 +25,34 @@ test('Triangular truss reactions and member forces match joint equilibrium', () 
   close(r.elements[1].axial, -18.75, 'Diagonal compression');
 });
 
+test('Simply supported beam with a central point load matches reactions and peak moment', () => {
+  const m = clonePreset('simple');
+  m.members.forEach(member => member.q = 0);
+
+  const r = solve(m);
+
+  close(r.R[1], 10, 'Left reaction');
+  close(r.R[7], 10, 'Right reaction');
+  close(r.maxMoment, 30, 'Peak moment');
+});
+
+test('Reversing a truss member endpoint order preserves global results', () => {
+  const original = clonePreset('triangle');
+  const reversed = clonePreset('triangle');
+  [reversed.members[1].a, reversed.members[1].b] = [
+    reversed.members[1].b,
+    reversed.members[1].a
+  ];
+
+  const expected = solve(original);
+  const actual = solve(reversed);
+
+  expected.u.forEach((value, i) => close(actual.u[i], value, `Displacement ${i}`));
+  expected.R.forEach((value, i) => close(actual.R[i], value, `Reaction ${i}`));
+  close(actual.maxDisp, expected.maxDisp, 'Maximum displacement');
+  close(actual.maxAxial, expected.maxAxial, 'Maximum axial force');
+});
+
 test('Cantilever with tip force matches PL^3/(3EI) and PL^2/(2EI)', () => {
   const r = solve(clonePreset('cantilever'));
   const P = 10, L = 4, EI = 16000;
